@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Pertanyaan Calon Komandan</title>
+    <title>Pemilihan Komandan KSR UBSI</title>
 
     <style>
         * {
@@ -35,6 +35,20 @@
             padding: 0 15px;
         }
 
+        /* Banner pemilihan */
+        .banner {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .banner svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
         .card {
             background: white;
             border: 1px solid #dadce0;
@@ -44,13 +58,15 @@
         }
 
         .header {
-            border-top: 10px solid #ef5543;
+            border-top: 10px solid #c90012;
         }
 
         h1 {
             font-size: 32px;
             font-weight: 400;
             margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #ddd;
         }
 
         p {
@@ -102,7 +118,6 @@
             text-decoration: underline;
         }
 
-        /* Animasi muncul */
         @keyframes quoteEnter {
             from {
                 opacity: 0;
@@ -115,14 +130,14 @@
             }
         }
 
+        /* Formulir */
         label {
             display: block;
             font-size: 17px;
             margin-bottom: 16px;
         }
 
-        input,
-        textarea {
+        input, textarea {
             display: block;
             width: 100%;
             font-family: inherit;
@@ -138,8 +153,7 @@
             max-width: 400px;
         }
 
-        input:focus,
-        textarea:focus {
+        input:focus, textarea:focus {
             border-bottom: 2px solid #ef5543;
         }
 
@@ -185,6 +199,10 @@
             .kutipan p {
                 font-size: 19px;
             }
+
+            .banner {
+                border-radius: 8px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -196,11 +214,204 @@
 </head>
 
 <body>
+
     <div class="garis"></div>
 
     <main class="container">
 
+        <!-- BANNER PEMILIHAN -->
+        <div class="banner">
+
+            <svg
+                viewBox="0 0 1000 280"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Pemilihan Komandan Baru KSR PMI UBSI Periode 2027/2028"
+            >
+
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="50%" stop-color="#e8e9ec"/>
+                        <stop offset="100%" stop-color="#c9ccd2"/>
+                    </linearGradient>
+
+                    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e00016"/>
+                        <stop offset="100%" stop-color="#a7000d"/>
+                    </linearGradient>
+
+                    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fff"/>
+                        <stop offset="100%" stop-color="#c6c8ce"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Latar -->
+                <rect width="1000" height="280" fill="url(#bg)"/>
+
+                <!-- Ilustrasi gedung -->
+                <g opacity=".35" fill="#a4a8af">
+                    <rect x="0" y="110" width="180" height="170"/>
+                    <rect x="130" y="135" width="105" height="145"/>
+                    <rect x="790" y="48" width="210" height="232"/>
+                    <rect x="755" y="100" width="75" height="180"/>
+                </g>
+
+                <!-- Jendela gedung -->
+                <g fill="#fff" opacity=".6">
+                    <path d="M10 130h24v22H10z M45 130h24v22H45z
+                             M80 130h24v22H80z M115 130h24v22H115z
+                             M10 166h24v22H10z M45 166h24v22H45z
+                             M80 166h24v22H80z M115 166h24v22H115z
+                             M10 202h24v22H10z M45 202h24v22H45z
+                             M80 202h24v22H80z M115 202h24v22H115z"/>
+
+                    <path d="M808 100h180v9H808z
+                             M808 125h180v9H808z
+                             M808 150h180v9H808z
+                             M808 175h180v9H808z
+                             M808 200h180v9H808z
+                             M808 225h180v9H808z"/>
+                </g>
+
+                <text
+                    x="900" y="82"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="31"
+                    font-weight="bold"
+                    fill="#fff"
+                    opacity=".85"
+                >UBSI</text>
+
+                <!-- Kain dekoratif -->
+                <path
+                    d="M0 0H220 Q130 35 75 93 Q25 120 0 128Z"
+                    fill="url(#flag)"
+                />
+
+                <path
+                    d="M0 5 Q90 45 194 0 M0 46 Q60 75 130 28"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="8"
+                    opacity=".5"
+                />
+
+                <!-- Aksen merah -->
+                <g fill="#c90012">
+                    <path d="M249 10l10-5 28 29-8 5Z"/>
+                    <path d="M222 29l6-8 37 19-5 7Z"/>
+                    <path d="M751 10l-10-5-28 29 8 5Z"/>
+                    <path d="M778 29l-6-8-37 19 5 7Z"/>
+                </g>
+
+                <!-- Judul atas -->
+                <text
+                    x="500" y="52"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="51"
+                    font-weight="900"
+                    font-style="italic"
+                    fill="#101c33"
+                >PEMILIHAN</text>
+
+                <!-- Lipatan pita -->
+                <path
+                    d="M185 92H82l22 33-24 33h128l24-34Z"
+                    fill="#ad0010"
+                />
+
+                <path
+                    d="M815 92h103l-22 33 24 33H792l-24-34Z"
+                    fill="#ad0010"
+                />
+
+                <path d="M145 137l44 21-8-34Z" fill="#79000b"/>
+                <path d="M855 137l-44 21 8-34Z" fill="#79000b"/>
+
+                <!-- Pita utama -->
+                <path
+                    d="M140 65 Q500 48 860 65
+                       L850 136 Q500 121 150 136Z"
+                    fill="url(#ribbon)"
+                />
+
+                <text
+                    x="500" y="115"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="53"
+                    font-weight="900"
+                    font-style="italic"
+                    fill="#fff"
+                >KOMANDAN BARU</text>
+
+                <!-- Nama organisasi -->
+                <text
+                    x="500" y="171"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="36"
+                    font-weight="900"
+                    font-style="italic"
+                    fill="#101c33"
+                >KSR PMI UBSI</text>
+
+                <!-- Periode -->
+                <path
+                    d="M190 199H324 M676 199H810"
+                    stroke="#b80010"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                />
+
+                <rect
+                    x="328" y="182"
+                    width="344" height="35"
+                    rx="18"
+                    fill="#c90012"
+                />
+
+                <text
+                    x="500" y="207"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="23"
+                    font-weight="bold"
+                    letter-spacing="1.5"
+                    fill="white"
+                >PERIODE 2027/2028</text>
+
+                <!-- Slogan -->
+                <text
+                    x="500" y="246"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="21"
+                    font-weight="bold"
+                    font-style="italic"
+                    fill="#18243a"
+                >Bersama Membangun Kepemimpinan,</text>
+
+                <text
+                    x="500" y="269"
+                    text-anchor="middle"
+                    font-family="Arial, sans-serif"
+                    font-size="18"
+                    font-style="italic"
+                    fill="#18243a"
+                >Menguatkan Solidaritas dan mengabdi untuk kemanusiaan</text>
+
+            </svg>
+
+        </div>
+
+        <!-- HEADER FORMULIR -->
         <section class="card header">
+
             <h1>
                 Formulir Pertanyaan Calon Komandan 2027/2028
             </h1>
@@ -238,10 +449,12 @@
             </p>
 
             <p class="required">* Wajib diisi</p>
+
         </section>
 
-        <!-- Motivasi otomatis di atas bagian Nama -->
+        <!-- MOTIVASI OTOMATIS -->
         <aside class="kutipan" aria-label="Motivasi">
+
             <div class="quote-content" id="quoteContent">
 
                 <p id="quoteText">
@@ -259,11 +472,14 @@
                 </cite>
 
             </div>
+
         </aside>
 
+        <!-- FORMULIR -->
         <form id="formPertanyaan">
 
             <section class="card">
+
                 <label for="nama">
                     Nama <span class="required">*</span>
                 </label>
@@ -274,9 +490,11 @@
                     placeholder="Jawaban Anda"
                     required
                 >
+
             </section>
 
             <section class="card">
+
                 <label for="angkatan">
                     Angkatan <span class="required">*</span>
                 </label>
@@ -287,9 +505,11 @@
                     placeholder="Contoh: 7"
                     required
                 >
+
             </section>
 
             <section class="card">
+
                 <label for="pertanyaan">
                     Pertanyaan <span class="required">*</span>
                 </label>
@@ -299,6 +519,7 @@
                     placeholder="Tuliskan pertanyaan Anda di sini..."
                     required
                 ></textarea>
+
             </section>
 
             <button type="submit">Kirim</button>
@@ -309,12 +530,11 @@
             </p>
 
         </form>
+
     </main>
 
     <script>
-        // Motivasi berdasarkan gagasan para tokoh.
-        // Kalimat merupakan parafrasa pemikiran mereka.
-
+        // Motivasi berdasarkan gagasan para tokoh
         const quotes = [
             {
                 text: "Pendidikan membimbing setiap anak agar tumbuh sesuai potensinya.",
@@ -354,33 +574,34 @@
 
             const quote = quotes[quoteIndex];
 
-            // Reset animasi
             quoteContent.style.animation = "none";
 
-            // Ganti motivasi dan nama tokoh
             quoteText.textContent = quote.text;
             quoteAuthor.textContent = "— " + quote.author;
             quoteAuthor.href = quote.source;
 
-            // Jalankan animasi muncul kembali
             void quoteContent.offsetWidth;
+
             quoteContent.style.animation = "";
         }
 
-        // Berganti otomatis setiap 6 detik
+        // Motivasi berganti setiap 6 detik
         setInterval(nextQuote, 6000);
 
-        // Pengiriman formulir ke WhatsApp
+        // Kirim pertanyaan melalui WhatsApp
         document.getElementById("formPertanyaan")
             .addEventListener("submit", function(event) {
 
                 event.preventDefault();
 
-                const nama = document.getElementById("nama").value.trim();
+                const nama = document
+                    .getElementById("nama").value.trim();
 
-                const angkatan = document.getElementById("angkatan").value.trim();
+                const angkatan = document
+                    .getElementById("angkatan").value.trim();
 
-                const pertanyaan = document.getElementById("pertanyaan").value.trim();
+                const pertanyaan = document
+                    .getElementById("pertanyaan").value.trim();
 
                 if (!nama || !angkatan || !pertanyaan) {
                     alert("Semua kolom wajib diisi.");
@@ -403,5 +624,6 @@
                 window.location.href = linkWA;
             });
     </script>
+
 </body>
 </html>
