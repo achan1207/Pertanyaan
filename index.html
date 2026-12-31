@@ -63,12 +63,11 @@
             color: #d93025;
         }
 
-        /* Kartu motivasi */
+        /* Kartu motivasi tanpa shadow */
         .kutipan {
-            background:white;
+            background: white;
             border: 1px solid #f1c6b5;
             border-radius: 18px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             min-height: 170px;
             padding: 24px 16px;
             margin-bottom: 14px;
@@ -116,7 +115,6 @@
             }
         }
 
-        /* Formulir */
         label {
             display: block;
             font-size: 17px;
@@ -198,7 +196,6 @@
 </head>
 
 <body>
-
     <div class="garis"></div>
 
     <main class="container">
@@ -217,9 +214,7 @@
                 Salam Sejahtera untuk kita semua
             </p>
 
-            <p>
-                <strong>SALAM RELAWAN! ❤️</strong>
-            </p>
+            <p><strong>SALAM RELAWAN! ❤️</strong></p>
 
             <p>
                 Halo kakak-kakak Purna Relawan KSR UBSI
@@ -242,9 +237,7 @@
                 Terima kasih atas partisipasi Anda.
             </p>
 
-            <p class="required">
-                * Wajib diisi
-            </p>
+            <p class="required">* Wajib diisi</p>
         </section>
 
         <!-- Motivasi otomatis di atas bagian Nama -->
@@ -262,9 +255,7 @@
                         href="https://repositori.kemendikdasmen.go.id/24891/1/Pengembangan%20Pembelajaran-PAUD.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                    >
-                        — Ki Hadjar Dewantara (parafrasa)
-                    </a>
+                    >— Ki Hadjar Dewantara</a>
                 </cite>
 
             </div>
@@ -310,9 +301,7 @@
                 ></textarea>
             </section>
 
-            <button type="submit">
-                Kirim
-            </button>
+            <button type="submit">Kirim</button>
 
             <p class="note">
                 WhatsApp akan terbuka. Tekan tombol Kirim
@@ -323,9 +312,8 @@
     </main>
 
     <script>
-        // Motivasi dari gagasan tokoh Nusantara
-        // dan ilmuwan era Keemasan Islam.
-        // Semua kalimat merupakan parafrasa.
+        // Motivasi berdasarkan gagasan para tokoh.
+        // Kalimat merupakan parafrasa pemikiran mereka.
 
         const quotes = [
             {
@@ -357,14 +345,9 @@
 
         let quoteIndex = 0;
 
-        const quoteContent =
-            document.getElementById("quoteContent");
-
-        const quoteText =
-            document.getElementById("quoteText");
-
-        const quoteAuthor =
-            document.getElementById("quoteAuthor");
+        const quoteContent = document.getElementById("quoteContent");
+        const quoteText = document.getElementById("quoteText");
+        const quoteAuthor = document.getElementById("quoteAuthor");
 
         function nextQuote() {
             quoteIndex = (quoteIndex + 1) % quotes.length;
@@ -374,17 +357,13 @@
             // Reset animasi
             quoteContent.style.animation = "none";
 
-            // Ganti motivasi dan nama penulis
+            // Ganti motivasi dan nama tokoh
             quoteText.textContent = quote.text;
-
-            quoteAuthor.textContent =
-                "— " + quote.author + " (parafrasa)";
-
+            quoteAuthor.textContent = "— " + quote.author;
             quoteAuthor.href = quote.source;
 
             // Jalankan animasi muncul kembali
             void quoteContent.offsetWidth;
-
             quoteContent.style.animation = "";
         }
 
@@ -397,14 +376,11 @@
 
                 event.preventDefault();
 
-                const nama = document
-                    .getElementById("nama").value.trim();
+                const nama = document.getElementById("nama").value.trim();
 
-                const angkatan = document
-                    .getElementById("angkatan").value.trim();
+                const angkatan = document.getElementById("angkatan").value.trim();
 
-                const pertanyaan = document
-                    .getElementById("pertanyaan").value.trim();
+                const pertanyaan = document.getElementById("pertanyaan").value.trim();
 
                 if (!nama || !angkatan || !pertanyaan) {
                     alert("Semua kolom wajib diisi.");
@@ -427,6 +403,5 @@
                 window.location.href = linkWA;
             });
     </script>
-
 </body>
 </html>
