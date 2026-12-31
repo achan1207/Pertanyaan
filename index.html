@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pertanyaan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fce8e1;
+            color: #222;
+        }
+
+        .garis {
+            height: 7px;
+            background: linear-gradient(
+                to right,
+                #dc1c2b 0% 25%,
+                #ef5543 25% 50%,
+                #f3a58c 50% 75%,
+                #f8d5c7 75% 100%
+            );
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 24px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dadce0;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 14px;
+        }
+
+        .header {
+            border-top: 10px solid #ef5543;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .required {
+            color: #d93025;
+        }
+
+        label {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+
+        input, textarea {
+            display: block;
+            width: 100%;
+            font-family: inherit;
+            font-size: 16px;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid #bbb;
+            outline: none;
+            background: transparent;
+        }
+
+        input {
+            max-width: 400px;
+        }
+
+        input:focus, textarea:focus {
+            border-bottom: 2px solid #ef5543;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #ef5543;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 22px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dc1c2b;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 12px auto;
+                padding: 0 10px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="garis"></div>
+
+    <main class="container">
+        <section class="card header">
+            <h1>Formulir Pertanyaan Calon Komandan 2027/2028</h1>
+
+            <p>
+                Assalamualaikum warahmatullahi wabarakatuh<br>
+                Shalom<br>
+                Om Swastiastu<br>
+                Namo Buddhaya<br>
+                Salam Kebajikan<br>
+                Salam Sejahtera untuk kita semua
+            </p>
+
+            <p><strong>SALAM RELAWAN! ❤️</strong></p>
+
+            <p>Halo kakak-kakak Purna Relawan KSR UBSI </p>
+
+            <p>
+                Kami mengundang Anda untuk berpartisipasi dalam proses
+                pemilihan Komandan KSR UBSI periode 2027/2028.
+            </p>
+
+            <p>
+                Melalui formulir ini, Anda dapat mengajukan pertanyaan
+                kepada calon komandan mengenai visi, misi, kepemimpinan,
+                dan komitmen dalam menjalankan organisasi.
+            </p>
+
+            <p>Terima kasih atas partisipasi Anda.</p>
+            <p class="required">* Wajib diisi</p>
+        </section>
+
+        <form id="formPertanyaan">
+            <section class="card">
+                <label for="nama">Nama <span class="required">*</span></label>
+                <input id="nama" type="text"
+                       placeholder="Jawaban Anda" required>
+            </section>
+
+            <section class="card">
+                <label for="angkatan">
+                    Angkatan <span class="required">*</span>
+                </label>
+                <input id="angkatan" type="text"
+                       placeholder="Contoh: 2024" required>
+            </section>
+
+            <section class="card">
+                <label for="pertanyaan">
+                    Tanyakan Pertanyaan <span class="required">*</span>
+                </label>
+                <textarea id="pertanyaan"
+                          placeholder="Tuliskan pertanyaan Anda di sini..."
+                          required></textarea>
+            </section>
+
+            <button type="submit">Kirim</button>
+            <p class="note">
+                WhatsApp akan terbuka. Tekan tombol Kirim di WhatsApp
+                untuk mengirim pertanyaan.
+            </p>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById("formPertanyaan")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                const nama = document.getElementById("nama").value.trim();
+                const angkatan = document.getElementById("angkatan").value.trim();
+                const pertanyaan = document.getElementById("pertanyaan").value.trim();
+
+                if (!nama || !angkatan || !pertanyaan) {
+                    alert("Semua kolom wajib diisi.");
+                    return;
+                }
+
+                const nomorWA = "6289670176345";
+
+                const pesan =
+                    "*FORMULIR PERTANYAAN CALON KOMANDAN*\n" +
+                    "Periode 2026/2027\n\n" +
+                    "*Nama:* " + nama + "\n" +
+                    "*Angkatan:* " + angkatan + "\n\n" +
+                    "*Pertanyaan:*\n" + pertanyaan;
+
+                const linkWA = "https://wa.me/" + nomorWA +
+                    "?text=" + encodeURIComponent(pesan);
+
+                window.location.href = linkWA;
+            });
+    </script>
+</body>
+</html>
