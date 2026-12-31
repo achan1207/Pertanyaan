@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Pertanyaan</title>
+    <title>Formulir Pertanyaan Calon Komandan</title>
 
     <style>
         * {
@@ -63,13 +63,68 @@
             color: #d93025;
         }
 
+        /* Kartu motivasi */
+        .kutipan {
+            background:white;
+            border: 1px solid #f1c6b5;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-height: 170px;
+            padding: 24px 16px;
+            margin-bottom: 14px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+        }
+
+        .quote-content {
+            width: 100%;
+            animation: quoteEnter 0.7s ease both;
+        }
+
+        .kutipan p {
+            font-size: 22px;
+            line-height: 1.4;
+            margin: 0 0 15px;
+        }
+
+        .kutipan cite {
+            font-size: 15px;
+            font-style: italic;
+            color: #70483b;
+        }
+
+        .kutipan a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .kutipan a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animasi muncul */
+        @keyframes quoteEnter {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Formulir */
         label {
             display: block;
             font-size: 17px;
             margin-bottom: 16px;
         }
 
-        input, textarea {
+        input,
+        textarea {
             display: block;
             width: 100%;
             font-family: inherit;
@@ -85,7 +140,8 @@
             max-width: 400px;
         }
 
-        input:focus, textarea:focus {
+        input:focus,
+        textarea:focus {
             border-bottom: 2px solid #ef5543;
         }
 
@@ -127,16 +183,30 @@
             h1 {
                 font-size: 25px;
             }
+
+            .kutipan p {
+                font-size: 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .quote-content {
+                animation: none;
+            }
         }
     </style>
 </head>
 
 <body>
+
     <div class="garis"></div>
 
     <main class="container">
+
         <section class="card header">
-            <h1>Formulir Pertanyaan Calon Komandan 2027/2028</h1>
+            <h1>
+                Formulir Pertanyaan Calon Komandan 2027/2028
+            </h1>
 
             <p>
                 Assalamualaikum warahmatullahi wabarakatuh<br>
@@ -147,65 +217,194 @@
                 Salam Sejahtera untuk kita semua
             </p>
 
-            <p><strong>SALAM RELAWAN! ❤️</strong></p>
-
-            <p>Halo kakak-kakak Purna Relawan KSR UBSI </p>
-
             <p>
-                Kami mengundang Anda untuk berpartisipasi dalam proses
-                pemilihan Komandan KSR UBSI periode 2027/2028.
+                <strong>SALAM RELAWAN! ❤️</strong>
             </p>
 
             <p>
-                Melalui formulir ini, Anda dapat mengajukan pertanyaan
-                kepada calon komandan mengenai visi, misi, kepemimpinan,
-                dan komitmen dalam menjalankan organisasi.
+                Halo kakak-kakak Purna Relawan KSR UBSI
             </p>
 
-            <p>Terima kasih atas partisipasi Anda.</p>
-            <p class="required">* Wajib diisi</p>
+            <p>
+                Kami mengundang Anda untuk berpartisipasi
+                dalam proses pemilihan Komandan KSR UBSI
+                periode 2027/2028.
+            </p>
+
+            <p>
+                Melalui formulir ini, Anda dapat mengajukan
+                pertanyaan kepada calon komandan mengenai visi,
+                misi, kepemimpinan, dan komitmen dalam
+                menjalankan organisasi.
+            </p>
+
+            <p>
+                Terima kasih atas partisipasi Anda.
+            </p>
+
+            <p class="required">
+                * Wajib diisi
+            </p>
         </section>
 
+        <!-- Motivasi otomatis di atas bagian Nama -->
+        <aside class="kutipan" aria-label="Motivasi">
+            <div class="quote-content" id="quoteContent">
+
+                <p id="quoteText">
+                    Pendidikan membimbing setiap anak agar tumbuh
+                    sesuai potensinya.
+                </p>
+
+                <cite>
+                    <a
+                        id="quoteAuthor"
+                        href="https://repositori.kemendikdasmen.go.id/24891/1/Pengembangan%20Pembelajaran-PAUD.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        — Ki Hadjar Dewantara (parafrasa)
+                    </a>
+                </cite>
+
+            </div>
+        </aside>
+
         <form id="formPertanyaan">
+
             <section class="card">
-                <label for="nama">Nama <span class="required">*</span></label>
-                <input id="nama" type="text"
-                       placeholder="Jawaban Anda" required>
+                <label for="nama">
+                    Nama <span class="required">*</span>
+                </label>
+
+                <input
+                    id="nama"
+                    type="text"
+                    placeholder="Jawaban Anda"
+                    required
+                >
             </section>
 
             <section class="card">
                 <label for="angkatan">
                     Angkatan <span class="required">*</span>
                 </label>
-                <input id="angkatan" type="text"
-                       placeholder="Contoh: 2024" required>
+
+                <input
+                    id="angkatan"
+                    type="text"
+                    placeholder="Contoh: 7"
+                    required
+                >
             </section>
 
             <section class="card">
                 <label for="pertanyaan">
-                    Tanyakan Pertanyaan <span class="required">*</span>
+                    Pertanyaan <span class="required">*</span>
                 </label>
-                <textarea id="pertanyaan"
-                          placeholder="Tuliskan pertanyaan Anda di sini..."
-                          required></textarea>
+
+                <textarea
+                    id="pertanyaan"
+                    placeholder="Tuliskan pertanyaan Anda di sini..."
+                    required
+                ></textarea>
             </section>
 
-            <button type="submit">Kirim</button>
+            <button type="submit">
+                Kirim
+            </button>
+
             <p class="note">
-                WhatsApp akan terbuka. Tekan tombol Kirim di WhatsApp
-                untuk mengirim pertanyaan. tes
+                WhatsApp akan terbuka. Tekan tombol Kirim
+                di WhatsApp untuk mengirim pertanyaan.
             </p>
+
         </form>
     </main>
 
     <script>
+        // Motivasi dari gagasan tokoh Nusantara
+        // dan ilmuwan era Keemasan Islam.
+        // Semua kalimat merupakan parafrasa.
+
+        const quotes = [
+            {
+                text: "Pendidikan membimbing setiap anak agar tumbuh sesuai potensinya.",
+                author: "Ki Hadjar Dewantara",
+                source: "https://repositori.kemendikdasmen.go.id/24891/1/Pengembangan%20Pembelajaran-PAUD.pdf"
+            },
+            {
+                text: "Pendidikan membuka jalan bagi perempuan untuk mengembangkan diri.",
+                author: "R.A. Kartini",
+                source: "https://webpresentations.universiteitleiden.nl/s/kartini-advocate-of-women-s-rights/page/letters"
+            },
+            {
+                text: "Gotong royong memperkuat perjuangan untuk kesejahteraan bersama.",
+                author: "Mohammad Hatta",
+                source: "https://kemenag.go.id/kolom/pemikiran-dan-integritas-bung-hatta-spirit-menuju-indonesia-emas-rcQwg"
+            },
+            {
+                text: "Carilah kebenaran melalui bukti dan keberanian menguji pendapat.",
+                author: "Ibn al-Haytham",
+                source: "https://www.unesco.org/en/articles/ibn-al-haythams-scientific-method"
+            },
+            {
+                text: "Ilmu perlu diwujudkan dalam tindakan yang memperbaiki diri.",
+                author: "Al-Ghazali",
+                source: "https://www.ghazali.org/books/md/gz101.htm"
+            }
+        ];
+
+        let quoteIndex = 0;
+
+        const quoteContent =
+            document.getElementById("quoteContent");
+
+        const quoteText =
+            document.getElementById("quoteText");
+
+        const quoteAuthor =
+            document.getElementById("quoteAuthor");
+
+        function nextQuote() {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+
+            const quote = quotes[quoteIndex];
+
+            // Reset animasi
+            quoteContent.style.animation = "none";
+
+            // Ganti motivasi dan nama penulis
+            quoteText.textContent = quote.text;
+
+            quoteAuthor.textContent =
+                "— " + quote.author + " (parafrasa)";
+
+            quoteAuthor.href = quote.source;
+
+            // Jalankan animasi muncul kembali
+            void quoteContent.offsetWidth;
+
+            quoteContent.style.animation = "";
+        }
+
+        // Berganti otomatis setiap 6 detik
+        setInterval(nextQuote, 6000);
+
+        // Pengiriman formulir ke WhatsApp
         document.getElementById("formPertanyaan")
             .addEventListener("submit", function(event) {
+
                 event.preventDefault();
 
-                const nama = document.getElementById("nama").value.trim();
-                const angkatan = document.getElementById("angkatan").value.trim();
-                const pertanyaan = document.getElementById("pertanyaan").value.trim();
+                const nama = document
+                    .getElementById("nama").value.trim();
+
+                const angkatan = document
+                    .getElementById("angkatan").value.trim();
+
+                const pertanyaan = document
+                    .getElementById("pertanyaan").value.trim();
 
                 if (!nama || !angkatan || !pertanyaan) {
                     alert("Semua kolom wajib diisi.");
@@ -221,11 +420,13 @@
                     "*Angkatan:* " + angkatan + "\n\n" +
                     "*Pertanyaan:*\n" + pertanyaan;
 
-                const linkWA = "https://wa.me/" + nomorWA +
+                const linkWA =
+                    "https://wa.me/" + nomorWA +
                     "?text=" + encodeURIComponent(pesan);
 
                 window.location.href = linkWA;
             });
     </script>
+
 </body>
 </html>
